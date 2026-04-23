@@ -1,0 +1,70 @@
+Assignment 3 
+
+Fragmentation vs Memory Overhead
+--------------------------------
+The main comparison in this assignment is between:
+
+- external fragmentation in contiguous allocation
+- memory overhead in FAT and i-node methods
+
+Contiguous Allocation:
+- low metadata overhead
+- high risk of fragmentation over time
+
+FAT:
+- avoids contiguous allocation problem
+- but keeps the entire table in memory all the time
+
+I-node:
+- also avoids contiguous allocation problem
+- memory overhead depends on open files, not the whole disk
+
+So:
+- contiguous is simple but can waste space because of fragmentation
+- FAT is flexible but can waste memory
+- i-nodes are a good balance because they only need active i-nodes in memory
+
+Hard Links and Soft Links
+-------------------------
+I also implemented file sharing with hard and soft links.
+
+Hard Link:
+- multiple directory entries point to the same file
+- deleting one hard link does not delete the actual file if another link still exists
+- the file is removed only when link count becomes zero
+
+Soft Link:
+- stores the path of another file
+- if the target file is deleted, the soft link remains but becomes broken
+
+This matches the expected behavior of real file systems.
+
+Results
+-------
+From the simulation, I found:
+
+1. Contiguous allocation gives the best sequential read behavior, but fragmentation becomes worse over time.
+2. FAT allocation is flexible and avoids contiguous allocation failures, but memory overhead stays high because the whole FAT is always in memory.
+3. I-node allocation is more efficient than FAT in terms of memory because only open files need their i-nodes in memory.
+
+Conclusion
+----------
+Each method has strengths and weaknesses.
+
+Contiguous allocation:
+- simple
+- fast for reading
+- bad with fragmentation
+
+FAT:
+- flexible
+- easy to grow files
+- memory heavy
+
+I-node:
+- flexible
+- scalable
+- better memory usage than FAT
+- more complex structure
+
+Overall, i-node allocation is the best general solution among the three because it haas flexibility without requiring the whole disk table to stay in memory.
